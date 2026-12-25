@@ -5,6 +5,8 @@ on:
 
 jobs:
   buildx:
+    permissions:
+      packages: write
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
