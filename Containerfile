@@ -3,6 +3,9 @@ FROM quay.io/almalinuxorg/almalinux-bootc:10.3.20261219.0
 # Basic better shell
 RUN dnf install -y zsh
 
+# Add all config files to the image
+COPY usr/ /usr/
+
 # Intentionally in /usr to reach deployed system 
 # make sshd look in username.keys
 RUN mkdir -p /usr/ssh && \
