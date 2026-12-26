@@ -19,13 +19,14 @@ RUN useradd -m -s /bin/zsh -G wheel compsoc && \
     usermod -p '$6$yKLop1kidMPo1Azk$ZJwLhP598cXiHP4d3NQDoSeZqAFg0Ut/H39TG71eV7oastLj5zNQtD4OS9qfua9fDKcRDeza0WPqeaula9vVx/' compsoc
 
 # Set up k3s - https://docs.k3s.io/installation/requirements
-RUN dnf install -y kernel-modules-extra container-selinux
+RUN dnf install -y kernel-modules-extra container-selinux https://github.com/k3s-io/k3s-selinux/releases/download/v1.7.testing.5/k3s-selinux-1.7-5.el10.noarch.rpm
 RUN curl -sfL https://get.k3s.io | \
         # Use /usr instead of /etc for bootc
         K3S_CONFIG_FILE="/usr/lib/rancher/k3s/config.yaml" \
         # Use /usr/bin instead of /usr/local/bin default
         INSTALL_K3S_BIN_DIR=/usr/bin \
         # Skip SELinux check since build time has no SELinux
+        # (Manually needs k3s-selinux installed beforehand)
         INSTALL_K3S_SKIP_SELINUX_RPM=true \
         # Skip systemd daemon reload since build time has no systemd
         INSTALL_K3S_SKIP_ENABLE=true \
