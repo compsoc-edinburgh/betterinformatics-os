@@ -1,0 +1,12 @@
+[submodule "usr/share/dotfiles/zsh/plugins/zsh-completions"]
+	path = usr/share/dotfiles/zsh/plugins/zsh-completions
+	url = https://github.com/zsh-users/zsh-completions
+  shallow = true
+[submodule "usr/share/dotfiles/zsh/plugins/zsh-autosuggestions"]
+	path = usr/share/dotfiles/zsh/plugins/zsh-autosuggestions
+	url = https://github.com/zsh-users/zsh-autosuggestions
+  shallow = true
+[submodule "usr/share/dotfiles/zsh/plugins/zsh-syntax-highlighting"]
+	path = usr/share/dotfiles/zsh/plugins/zsh-syntax-highlighting
+	url = https://github.com/zsh-users/zsh-syntax-highlighting
+  shallow = true
