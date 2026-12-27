@@ -34,6 +34,10 @@ RUN curl -sfL https://get.k3s.io | \
         # Manually set unit to run on boot
         && systemctl enable k3s
 
+# Basic utilities (need EPEL for rg and fd)
+RUN dnf install -y epel-release && dnf config-manager --set-enabled crb
+RUN dnf install -y vim git ripgrep fd-find
+
 RUN dnf clean all && rm -rf /var/cache/dnf
 
 RUN bootc container lint
