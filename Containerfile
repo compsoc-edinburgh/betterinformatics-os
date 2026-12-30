@@ -41,7 +41,7 @@ RUN dnf install -y vim git ripgrep fd-find
 # Disable countme, since EPEL's repo (specifically, since it's the only one that
 # is not made for AlmaLinux) file uses a $stream template variable that doesn't
 # exist on AlmaLinux but does on Fedora by default
-RUN systemctl mask --now rpm-ostree-countme.timer
+RUN systemctl mask rpm-ostree-countme.timer
 
 RUN dnf clean all && rm -rf /var/cache/dnf
 
